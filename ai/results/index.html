@@ -221,7 +221,7 @@ function item(s){
 }
 var KEY='<div class="np-key" aria-hidden="true"><span><i class="np-a"></i>Agree</span><span><i class="np-d"></i>Disagree</span><span><i class="np-p"></i>Not sure / passed</span></div>';
 $("lists").innerHTML=sections.map(function(x){
-  return '<div class="np-group" id="np-'+x[0]+'"><h3><i class="np-dot '+x[4]+'"></i>'+x[1]+'</h3><p class="np-quiet">'+x[2]+'</p><ul>'+lists[x[0]].map(item).join("")+'</ul>'+KEY+'</div>';
+  return '<div class="np-group" id="np-'+x[0]+'"><h3>'+x[1]+'</h3><p class="np-quiet">'+x[2]+'</p><ul>'+lists[x[0]].map(item).join("")+'</ul>'+KEY+'</div>';
 }).join("");
 
 /* How divisive was the conversation? Compares how strongly each opinion group supported each statement. */
