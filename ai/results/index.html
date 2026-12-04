@@ -240,8 +240,8 @@ if(gapN===0){
   $("groups").innerHTML='';
 }else{
   var score=Math.round(100*gapSum/gapN);
-  var level=score<20?["Mostly shared views","The opinion groups usually leaned the same way."]:
-            score<45?["Somewhat divided","The groups agreed on some things and differed on others."]:
+  var level=score<30?["Mostly shared views","The opinion groups usually leaned the same way."]:
+            score<60?["Somewhat divided","The groups agreed on some things and differed on others."]:
                      ["Deeply divided","The groups often landed on opposite sides."];
   $("divisive").innerHTML='<h3>How divisive was the conversation?</h3>'+
     '<p class="np-level"><b>'+level[0]+'.</b> '+level[1]+'</p>'+
