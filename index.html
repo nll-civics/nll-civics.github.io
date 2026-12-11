@@ -3,30 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Share Your View: AI in Our Community | North Liberty Library</title>
-<meta name="description" content="Tell North Liberty Library how AI should be used in our city services, schools, and public spaces.">
+<title>AI Civics | North Liberty Library</title>
+<meta name="description" content="North Liberty Library is part of AI Civics, a national project with Data & Society. Share your views on AI, see live results, and find resources.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aleo:wght@800&family=Red+Hat+Display:wght@400;500;600;900&display=swap">
 <style>
-/* Page frame. The block below brings its own styles. */
+/* Matches northlibertylibrary.org (Elementor kit): navy #2B296A, teal #008094, green #70973B,
+   bright blue #00BFDD, lime #A5CF4C, text #4A4A4A. Red Hat Display text, Aleo headings. */
+:root{--navy:#2B296A;--teal:#008094;--green:#70973B;--sky:#00BFDD;--lime:#A5CF4C;--ice:#CDF3F9;--text:#4A4A4A;--line:#E2E4E8}
+*,*::before,*::after{box-sizing:border-box}
 html{background:#fff}
-body{margin:0;color:#4A4A4A;font-family:"Red Hat Display",Calibri,"Segoe UI",system-ui,sans-serif}
-.site-bar{background:#2B296A;color:#fff;padding:14px 16px}
-.site-bar .inner,.page{max-width:820px;margin:0 auto}
+body{margin:0;color:var(--text);font-family:"Red Hat Display",Calibri,"Segoe UI",system-ui,sans-serif;font-size:18px;line-height:1.45}
+img,iframe{max-width:100%}
+.wrap{max-width:1100px;margin:0 auto;padding-left:16px;padding-right:16px}
+
+/* Top bar */
+.site-bar{background:var(--navy);padding:14px 0}
 .site-bar a{color:#fff;text-decoration:none;font-weight:900;text-transform:uppercase;letter-spacing:2px;font-size:14px}
 .site-bar a:hover{text-decoration:underline}
-.page{padding:40px 16px 56px}
-.site-foot{border-top:1px solid #E2E4E8;padding:20px 16px 32px;font-size:15px;color:#686C74}
-.site-foot .inner{max-width:820px;margin:0 auto}
-.site-foot a{color:#2B296A;font-weight:700}
+
+/* Teal band, like the blog post template */
+.band{background:var(--teal);padding:2.2em 0 3.2em;clip-path:polygon(0 0,100% 0,100% 72%,0 100%)}
+.band a{color:#fff;font-weight:900;text-transform:uppercase;letter-spacing:2px;font-size:.85em;text-decoration:none}
+.band a:hover,.band a:focus-visible{color:var(--ice)}
+
+/* Type */
+h1{font-family:"Aleo",Georgia,serif;font-weight:800;font-size:2.2rem;line-height:1.05;color:var(--green);margin:0}
+h2{font-family:inherit;font-weight:900;font-size:1.7rem;line-height:1.05;color:var(--teal);margin:0 0 .7em}
+h3{font-family:"Aleo",Georgia,serif;font-weight:800;font-size:1.1rem;line-height:1.1;color:var(--navy);margin:0}
+p{margin:0 0 1em}
+ul{margin:0 0 1em;padding-left:1.3em}
+li{margin-bottom:.45em}
+a{color:var(--teal);font-weight:600;text-decoration:underline}
+a:hover{color:var(--green)}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+
+main{padding:2em 0 4em}
+.title{margin-bottom:2em}
+section{margin:0}
+
+/* Two-column intro with video */
+.intro{display:grid;grid-template-columns:minmax(0,47fr) minmax(0,50fr);gap:3%;align-items:start}
+.video{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* Divider: centered, 25% wide, bright blue */
+.divider{width:25%;height:3px;background:var(--sky);border:0;margin:2.6em auto}
+
+/* Buttons, like the site's: navy, uppercase, square; lime on hover */
+.btn{display:inline-block;background:var(--navy);color:#fff;font-weight:900;text-transform:uppercase;letter-spacing:2px;font-size:.9em;line-height:1;padding:15px 22px;text-decoration:none;border-radius:0;text-align:center;transition:background-color .15s,color .15s}
+.btn:hover,.btn:focus-visible{background:var(--lime);color:var(--navy)}
+
+/* Topic / Vote / Results grid */
+.topics{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch;margin-top:1.4em;border-top:1px solid var(--line)}
+.topics > *{display:flex;align-items:center;padding:1em .5em;border-bottom:1px solid var(--line);margin:0}
+.topics .hd{padding-top:.9em;padding-bottom:.9em}
+.topics .c{justify-content:center;text-align:center}
+.topics .topic{font-weight:700;color:var(--navy)}
+.topics .label{display:none}
+
+/* Resource buttons */
+.resources{display:grid;grid-template-columns:repeat(3,1fr);gap:1em}
+.resources .btn{display:block}
+
+/* Footer */
+.site-foot{border-top:1px solid var(--line);padding:20px 0 32px;font-size:15px;color:#686C74}
+.site-foot a{color:var(--navy);font-weight:700}
+
+@media (max-width:767px){
+  body{font-size:17px}
+  h1{font-size:1.9rem}
+  h2{font-size:1.45rem}
+  .intro{grid-template-columns:1fr;gap:1.4em}
+  .topics{grid-template-columns:1fr;border-top:0}
+  .topics .hd{display:none}
+  .topics > *{display:block;border-bottom:0;padding:.35em 0}
+  .topics .c{text-align:left}
+  .topics .topic{padding-top:1em;border-top:1px solid var(--line)}
+  .topics .btn{display:block}
+  .resources{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
 </head>
 <body>
-  
 
+<header class="site-bar"><div class="wrap"><a href="https://northlibertylibrary.org/">North Liberty Library</a></div></header>
 
+<div class="band"><div class="wrap"><a href="https://northlibertylibrary.org/blog-podcasts/">← Back to Blog</a></div></div>
 
+<main class="wrap">
 
-  <footer class="site-foot"><div class="inner">
+  <div class="title"><h1>AI Civics</h1></div>
+
+  <!-- ===== ABOUT ===== -->
+  <section>
+    <h2>About AI Civics</h2>
+    <div class="intro">
+      <div>
+        <p>Artificial Intelligence (AI) is all around us whether we choose to have it or not. It’s in our phones, televisions, workplaces, and schools. In 2026, we heard from many residents in North Liberty about their hopes and concerns for the future. Through our many conversations about what’s important to our community, AI always rises to the top as one of the biggest issues on our minds.</p>
+        <p>To that end, the North Liberty Library is participating in <a href="https://datasociety.net/ai-civics/" target="_blank" rel="noopener">AI Civics</a>, a 2-year national project with <a href="https://datasociety.net/" target="_blank" rel="noopener">Data &amp; Society</a>, a non-profit research group, along with a set of ten other libraries, nationally.</p>
+        <p>Through the next year, we will be asking for your input, providing opportunities to learn about AI, and offering ways for you to discuss what’s important to you in this rapidly changing technology.</p>
+      </div>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/QSml2nM1U1I" title="AI Civics video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ===== SHARE YOUR THOUGHTS ===== -->
+  <section>
+    <h2>Share Your Thoughts</h2>
+    <p>Over the coming months, the library will be offering multiple ways for you to share your opinions about AI and to learn more. Here are the ways for you to contribute your thoughts:</p>
+    <div class="topics">
+      <h3 class="hd">Topic</h3>
+      <h3 class="hd c">Vote</h3>
+      <h3 class="hd c">View Results</h3>
+
+      <!-- One row per topic. Copy these three lines to add another. -->
+      <p class="topic">AI in Public Spaces</p>
+      <p class="c"><a class="btn" href="/ai/">Vote Here</a></p>
+      <p class="c"><a class="btn" href="/ai/results/">View Live Results</a></p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ===== BACKGROUND ===== -->
+  <section>
+    <h2>Background Information</h2>
+    <p>In August of 2026, Data &amp; Society held two discussions – one with community members, local officials, city staff, and students and the other composed of library staff. Here’s a rundown of the priorities:</p>
+    <ul>
+      <li>Shared Principles – Approaches to AI in the library, city, and schools is varied and wide-ranging, often changing from person to person or teacher to teacher.</li>
+      <li>Community Input – There is no common understanding of what our community supports or opposes.</li>
+      <li>Value of Human Connection – There’s a wide value that regardless of AI use, human connection is paramount.</li>
+      <li>Learning – As a whole, people want to learn – how to use AI well, how to turn it off, how to spot misinformation, who makes it, how it’s paid for, what it may cost in our future.</li>
+      <li>Voice – Members of our community want a real voice in how AI is used.</li>
+    </ul>
+    <p>Overall, views differ. Some participants noted that AI can be useful while others raised concerns about accuracy, ethics, and the environment.</p>
+    <!-- Replace # with the link to the needs assessment -->
+    <p><a href="#">Read the Full Needs Assessment</a></p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ===== RESOURCES ===== -->
+  <section>
+    <h2>Resources</h2>
+    <!-- Replace each # with its link -->
+    <div class="resources">
+      <a class="btn" href="#">Using AI Better (Guide)</a>
+      <a class="btn" href="#">Opting out of AI (Guide)</a>
+      <a class="btn" href="#">Host a Conversation</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot"><div class="wrap">
   <p>A community conversation hosted by <a href="https://northlibertylibrary.org/">North Liberty Library</a>.</p>
 </div></footer>
+
 </body>
 </html>
