@@ -283,6 +283,7 @@ $("status").textContent=status;
 }
 
 /* Show the saved copy right away, then swap in the latest results from Polis */
+render(SUMMARY_CSV,GROUPS_CSV,"Showing saved results. Checking Polis for the latest votes…");
 Promise.all([fetch(API+"summary.csv"),fetch(API+"comment-groups.csv"),fetch(API+"comments.csv")])
   .then(function(rs){if(!rs[0].ok||!rs[1].ok||!rs[2].ok)throw 0;return Promise.all([rs[0].text(),rs[1].text(),rs[2].text()])})
   .then(function(rs){if(!rs[0].ok||!rs[1].ok)throw 0;return Promise.all([rs[0].text(),rs[1].text()])})
