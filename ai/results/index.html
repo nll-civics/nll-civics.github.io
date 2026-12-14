@@ -170,7 +170,7 @@ var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"
 var REPORT_ID="r64prchmmc9wbfhjw4tic";
 var API="https://pol.is/api/v3/reportExport/"+REPORT_ID+"/";
 
-function render(SUMMARY_CSV,GROUPS_CSV,status,COMMENTS_CSV){
+function render(SUMMARY_CSV,GROUPS_CSV,status,COMMENTS_CSV,PV_CSV){
 var sum={};parseCSV(SUMMARY_CSV).forEach(function(r){sum[r[0]]=r[1]});
 var rows=parseCSV(GROUPS_CSV),head=rows[0];
 var col=function(k){return head.indexOf(k)};
@@ -180,6 +180,25 @@ var stmts=rows.slice(1).map(function(r){
   var g={};gids.forEach(function(id){g[id]={v:n("group-"+id+"-votes"),a:n("group-"+id+"-agrees"),d:n("group-"+id+"-disagrees"),p:n("group-"+id+"-passes")}});
   return {id:r[0],text:r[1],votes:n("total-votes"),a:n("total-agrees"),d:n("total-disagrees"),p:n("total-passes"),g:g};
 }).filter(function(s){return s.votes>0});
+/* Leave out test participants (by Polis participant number). Add more numbers to the list, e.g. ["0","5"]. */
+var EXCLUDE=["0"],removed=0;
+if(PV_CSV){
+  var pr=parseCSV(PV_CSV),ph=pr[0],gi=ph.indexOf("group-id");
+  pr.slice(1).forEach(function(r){
+    if(EXCLUDE.indexOf(r[0])<0)return;
+    removed++;
+    var gl=r[gi]===""?null:"abcdefghijklmnop".charAt(Number(r[gi]));
+    stmts.forEach(function(s){
+      var v=r[ph.indexOf(s.id)];
+      if(v===undefined||v==="")return;
+      var k=v==="1"?"a":v==="-1"?"d":"p";
+      s.votes--;s[k]--;
+      if(gl){var x=s.g[gl];if(x){x.v--;x[k]--;}}
+    });
+  });
+  stmts=stmts.filter(function(s){return s.votes>0});
+}
+   
 /* Leave out statements rejected in Polis moderation */
 var hidden={};
 if(COMMENTS_CSV){
@@ -192,6 +211,7 @@ stmts=stmts.filter(function(s){return !hidden[s.id]});
 $("topic").textContent=sum.topic||"Community conversation";
 $("desc").textContent=(sum["conversation-description"]||"").split(/\n\s*\n/)[0];
 var voters=Number(sum.voters)||Math.max.apply(null,stmts.map(function(s){return s.votes}));
+if(PV_CSV)voters=Math.max(0,voters-removed);
 $("stats").textContent=voters+(voters===1?" person":" people")+" voted on "+stmts.length+" statements.";
 if(voters<30){var nt=$("note");nt.hidden=false;nt.textContent="Early results: only "+voters+" "+(voters===1?"person has":"people have")+" voted so far, so these aren't yet a picture of the whole community."}
 
@@ -284,12 +304,11 @@ $("status").textContent=status;
 
 /* Show the saved copy right away, then swap in the latest results from Polis */
 render(SUMMARY_CSV,GROUPS_CSV,"Showing saved results. Checking Polis for the latest votes…");
-Promise.all([fetch(API+"summary.csv"),fetch(API+"comment-groups.csv"),fetch(API+"comments.csv")])
-  .then(function(rs){if(!rs[0].ok||!rs[1].ok||!rs[2].ok)throw 0;return Promise.all([rs[0].text(),rs[1].text(),rs[2].text()])})
-  .then(function(rs){if(!rs[0].ok||!rs[1].ok)throw 0;return Promise.all([rs[0].text(),rs[1].text()])})
+Promise.all([fetch(API+"summary.csv"),fetch(API+"comment-groups.csv"),fetch(API+"comments.csv"),fetch(API+"participant-votes.csv")])
+  .then(function(rs){if(!rs[0].ok||!rs[1].ok||!rs[2].ok||!rs[3].ok)throw 0;return Promise.all([rs[0].text(),rs[1].text(),rs[2].text(),rs[3].text()])})
   .then(function(t){if(t[1].indexOf("comment-id")!==0)throw 0;
-    render(t[0],t[1],"Live results from Polis, loaded "+new Date().toLocaleString([], {dateStyle:"medium",timeStyle:"short"})+".", t[2])})
-  .catch(function(){$("status").textContent="Couldn't reach Polis, so these are the saved results."});
+    render(t[0],t[1],"Live results from Polis, loaded "+new Date().toLocaleString([], {dateStyle:"medium",timeStyle:"short"})+".",t[2],t[3])})
+  .catch(function(){$("status").textContent="Couldn't reach Polis, so these are the saved results.";});
 })();
 </script>
 
