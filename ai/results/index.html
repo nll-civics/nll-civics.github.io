@@ -274,7 +274,7 @@ if(gapN===0){
     '<p class="np-level"><b>'+level[0]+'.</b> '+level[1]+'</p>'+
     '<div class="np-gauge" role="img" aria-label="Divisiveness '+score+' out of 100"><i style="left:'+score+'%"></i></div>'+
     '<div class="np-gauge-labels" aria-hidden="true"><span class="np-label">Shared views</span><span class="np-label">Deeply divided</span></div>'+
-    '<p class="np-quiet">'+(opposite?'On '+opposite+' of '+gapN+' statements, groups landed on opposite sides.':'Groups never landed on opposite sides of a statement.')+' On '+same+' of '+gapN+', every group leaned the same way.</p>';
+        '<p class="np-quiet">On '+same+' of '+gapN+' statements, every group leaned the same way. '+(opposite?'On '+opposite+', groups landed on opposite sides.':'Groups never landed on opposite sides of a statement.')+' The scale shows how far apart the groups were, not just which way they leaned.</p>';
 
   /* Opinion groups */
   var cards=gids.map(function(id,i){
