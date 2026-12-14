@@ -170,7 +170,7 @@ var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"
 var REPORT_ID="r64prchmmc9wbfhjw4tic";
 var API="https://pol.is/api/v3/reportExport/"+REPORT_ID+"/";
 
-function render(SUMMARY_CSV,GROUPS_CSV,status){
+function render(SUMMARY_CSV,GROUPS_CSV,status,COMMENTS_CSV){
 var sum={};parseCSV(SUMMARY_CSV).forEach(function(r){sum[r[0]]=r[1]});
 var rows=parseCSV(GROUPS_CSV),head=rows[0];
 var col=function(k){return head.indexOf(k)};
@@ -178,8 +178,15 @@ var gids=[];head.forEach(function(h){var m=h.match(/^group-([a-z]+)-votes$/);if(
 var stmts=rows.slice(1).map(function(r){
   var n=function(k){return Number(r[col(k)])||0};
   var g={};gids.forEach(function(id){g[id]={v:n("group-"+id+"-votes"),a:n("group-"+id+"-agrees"),d:n("group-"+id+"-disagrees"),p:n("group-"+id+"-passes")}});
-  return {text:r[1],votes:n("total-votes"),a:n("total-agrees"),d:n("total-disagrees"),p:n("total-passes"),g:g};
+  return {id:r[0],text:r[1],votes:n("total-votes"),a:n("total-agrees"),d:n("total-disagrees"),p:n("total-passes"),g:g};
 }).filter(function(s){return s.votes>0});
+/* Leave out statements rejected in Polis moderation */
+var hidden={};
+if(COMMENTS_CSV){
+  var cr=parseCSV(COMMENTS_CSV),ci=cr[0].indexOf("comment-id"),mi=cr[0].indexOf("moderated");
+  cr.slice(1).forEach(function(r){if(Number(r[mi])===-1)hidden[r[ci]]=true});
+}
+stmts=stmts.filter(function(s){return !hidden[s.id]});
 
 /* Intro */
 $("topic").textContent=sum.topic||"Community conversation";
@@ -276,11 +283,11 @@ $("status").textContent=status;
 }
 
 /* Show the saved copy right away, then swap in the latest results from Polis */
-render(SUMMARY_CSV,GROUPS_CSV,"Showing saved results. Checking Polis for the latest votes…");
-Promise.all([fetch(API+"summary.csv"),fetch(API+"comment-groups.csv")])
+Promise.all([fetch(API+"summary.csv"),fetch(API+"comment-groups.csv"),fetch(API+"comments.csv")])
+  .then(function(rs){if(!rs[0].ok||!rs[1].ok||!rs[2].ok)throw 0;return Promise.all([rs[0].text(),rs[1].text(),rs[2].text()])})
   .then(function(rs){if(!rs[0].ok||!rs[1].ok)throw 0;return Promise.all([rs[0].text(),rs[1].text()])})
   .then(function(t){if(t[1].indexOf("comment-id")!==0)throw 0;
-    render(t[0],t[1],"Live results from Polis, loaded "+new Date().toLocaleString([], {dateStyle:"medium",timeStyle:"short"})+".")})
+    render(t[0],t[1],"Live results from Polis, loaded "+new Date().toLocaleString([], {dateStyle:"medium",timeStyle:"short"})+".", t[2])})
   .catch(function(){$("status").textContent="Couldn't reach Polis, so these are the saved results."});
 })();
 </script>
